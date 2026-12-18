@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristóbal Galdames - IT Systems & Security</title>
+    <meta name="claude:search" content="Portafolio personal de un técnico en informática con estética de terminal oscura. Muestra proyectos de ciberseguridad, modding y simulación, habilidades técnicas, trayectoria y contacto. Página de una sola columna con tarjetas, similar a un portfolio de desarrollador.">
+    <meta name="description" content="Portafolio de Cristóbal Galdames, Técnico en Informática en formación (Universidad Mayor). Ciberseguridad, desarrollo y automatización.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0a0e14; --bg-secondary: #12171f; --bg-tertiary: #1a2030;
+            --accent-primary: #00d9ff; --accent-secondary: #7c3aed; --accent-tertiary: #10b981;
+            --text-primary: #e6edf3; --text-secondary: #8b95a6; --text-muted: #4d5766;
+            --border-color: #2d3748; --shadow-lg: 0 20px 50px -12px rgba(0, 217, 255, 0.15);
+        }
+        body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px; pointer-events: none; z-index: -1; }
+        code, .mono { font-family: 'JetBrains Mono', monospace; }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10, 14, 20, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); z-index: 100; padding: 1.2rem 2rem; }
+        nav .container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        nav .logo { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent-primary); }
+        nav .logo::before { content: '> '; color: var(--accent-tertiary); }
+        nav ul { display: flex; gap: 2rem; list-style: none; }
+        nav a { color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: color 0.2s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent-primary); transition: width 0.3s; }
+        nav a:hover { color: var(--accent-primary); }
+        nav a:hover::after { width: 100%; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 6rem 0; min-height: 100vh; display: flex; align-items: center; }
+        .hero { padding-top: 8rem; }
+        .hero h1 { font-size: 4.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeSlideUp 0.8s ease-out; }
+        .hero .subtitle { font-size: 1.8rem; color: var(--text-secondary); margin-bottom: 2rem; font-weight: 400; animation: fadeSlideUp 0.8s ease-out 0.2s both; }
+        .hero .tagline { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--accent-tertiary); margin-bottom: 3rem; animation: fadeSlideUp 0.8s ease-out 0.4s both; }
+        .hero .tagline::before { content: '$ '; color: var(--accent-primary); }
+        .cta-buttons { display: flex; gap: 1.5rem; animation: fadeSlideUp 0.8s ease-out 0.6s both; }
+        .btn { padding: 1rem 2rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
+        .btn-primary { background: var(--accent-primary); color: var(--bg-primary); border: 2px solid var(--accent-primary); }
+        .btn-primary:hover { background: transparent; color: var(--accent-primary); box-shadow: var(--shadow-lg); }
+        .btn-secondary { background: transparent; color: var(--text-primary); border: 2px solid var(--border-color); }
+        .btn-secondary:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 3rem; font-weight: 700; margin-bottom: 1rem; position: relative; display: inline-block; }
+        .section-header h2::before { content: attr(data-number); position: absolute; left: -3rem; top: 0; font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--accent-primary); font-weight: 700; }
+        .section-header p { color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 2rem; }
+        .project-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden; }
+        .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+        .project-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); box-shadow: var(--shadow-lg); }
+        .project-card:hover::before { transform: scaleX(1); }
+        .project-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; gap: 1rem; }
+        .project-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .project-status { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 4px; background: rgba(16, 185, 129, 0.1); color: var(--accent-tertiary); border: 1px solid var(--accent-tertiary); white-space: nowrap; }
+        .project-card p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .tech-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; padding: 0.4rem 0.8rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 6px; color: var(--accent-primary); }
+        .project-highlights { list-style: none; color: var(--text-secondary); font-size: 0.95rem; }
+        .project-highlights li { padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; }
+        .project-highlights li::before { content: '▹'; position: absolute; left: 0; color: var(--accent-tertiary); font-size: 1.2rem; }
+        .project-link { display: inline-block; margin-top: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent-primary); text-decoration: none; }
+        .project-link:hover { text-decoration: underline; }
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .skill-category { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; transition: all 0.3s; }
+        .skill-category:hover { border-color: var(--accent-primary); transform: translateY(-3px); }
+        .skill-category h3 { font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; }
+        .skill-category h3::before { content: '# '; color: var(--accent-tertiary); }
+        .skill-list { list-style: none; }
+        .skill-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); transition: color 0.2s; }
+        .skill-item:last-child { border-bottom: none; }
+        .skill-item:hover { color: var(--text-primary); }
+        .skill-item::before { content: '✓'; color: var(--accent-tertiary); font-weight: bold; font-size: 1.1rem; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+        .about-text h3 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--accent-primary); }
+        .about-text p { color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.05rem; }
+        .journey-timeline { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; }
+        .timeline-item { padding: 1.5rem 0; border-left: 2px solid var(--border-color); padding-left: 2rem; position: relative; }
+        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 2rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 0 4px var(--bg-secondary); }
+        .timeline-item h4 { color: var(--accent-primary); font-family: 'JetBrains Mono', monospace; margin-bottom: 0.5rem; }
+        .timeline-item p { color: var(--text-secondary); font-size: 0.95rem; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .contact-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; text-align: center; transition: all 0.3s; text-decoration: none; color: inherit; display: block; }
+        .contact-card:hover { border-color: var(--accent-primary); transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .contact-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .contact-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .contact-card p { color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+        footer { background: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 3rem 0; text-align: center; }
+        footer p { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+        footer p::before { content: '© '; color: var(--accent-primary); }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.3rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .about-content { grid-template-columns: 1fr; }
+            .section-header h2::before { position: static; display: block; margin-bottom: 0.5rem; }
+            nav ul { gap: 1rem; }
+            nav a { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">cris.dev</div>
+            <ul>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#about">Sobre Mí</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Cristóbal Galdames<br>IT Systems & Security</h1>
+            <p class="subtitle">Técnico en Informática en formación, enfocado en ciberseguridad, desarrollo y automatización</p>
+            <p class="tagline">Problem-solver > Code-writer</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">Ver Proyectos</a>
+                <a href="#contact" class="btn btn-secondary">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-number="01.">Proyectos Destacados</h2>
+                <p>Demostraciones prácticas de problem-solving e integración de sistemas</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>CENTINEL</h3>
+                        <span class="project-status">OPEN SOURCE</span>
+                    </div>
+                    <p>Sistema de detección y prevención de intrusiones (IDS/IPS) en Python. Rastreador de ataques en tiempo real, de código abierto.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">IDS/IPS</span>
+                        <span class="tech-tag">MITRE ATT&amp;CK</span>
+                        <span class="tech-tag">HMAC</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Mapeo de detecciones a MITRE ATT&amp;CK</li>
+                        <li>Correlación de múltiples eventos</li>
+                        <li>Detección de C2 / beaconing</li>
+                        <li>Registro a prueba de manipulación con HMAC</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/WalterBlack-glitch/CENTINEL" target="_blank" rel="noopener">github.com/WalterBlack-glitch/CENTINEL →</a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Margolus 3D</h3>
+                        <span class="project-status">PUBLICADO</span>
+                    </div>
+                    <p>Herramienta de autómatas celulares 3D que conservan masa, publicada en itch.io.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Autómatas celulares</span>
+                        <span class="tech-tag">Simulación 3D</span>
+                        <span class="tech-tag">itch.io</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Autómatas celulares en 3D</li>
+                        <li>Reglas que conservan la masa</li>
+                        <li>Publicada y disponible en itch.io</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Bandit Stories</h3>
+                        <span class="project-status">v0.2.0</span>
+                    </div>
+                    <p>Mod para Vintage Story en C# (~8.900 líneas en 29 archivos) con sistemas de facciones, economía y misiones.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">JSON</span>
+                        <span class="tech-tag">Game Modding</span>
+                        <span class="tech-tag">Networking</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Sistemas de facciones, reputación y economía dinámica</li>
+                        <li>Botín con 5 niveles de rareza y sistema de misiones</li>
+                        <li>Interfaz de comercio con red cliente-servidor</li>
+                        <li>Soporte bilingüe (EN/ES) y documentación completa</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>OpenClaw + Hive-Mind Bot</h3>
+                        <span class="project-status">COMPLETADO</span>
+                    </div>
+                    <p>Asistente de IA open-source con interfaz en Discord. Resolución de limitaciones de hardware mediante una solución cloud.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Gemini API</span>
+                        <span class="tech-tag">Discord</span>
+                        <span class="tech-tag">PowerShell</span>
+                        <span class="tech-tag">npm</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Integración con la API de Google Gemini</li>
+                        <li>Troubleshooting de políticas de ejecución de PowerShell</li>
+                        <li>Evaluación técnica: límite de VRAM → solución cloud</li>
+                        <li>Configuración de npm y dependencias en Windows</li>
+                    </ul>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Colaboración GitHub</h3>
+                        <span class="project-status">ACADÉMICO</span>
+                    </div>
+                    <p>Trabajo en repositorios colaborativos para proyectos académicos en Universidad Mayor.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">GitHub</span>
+                        <span class="tech-tag">Markdown</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>Control de versiones en equipo</li>
+                        <li>Comparación práctica de Git con Mercurial y SVN</li>
+                        <li>Documentación técnica en README</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-number="02.">Habilidades Técnicas</h2>
+                <p>Stack tecnológico y competencias demostradas</p>
+            </div>
+
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Core Technical</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Networking & Ciberseguridad</li>
+                        <li class="skill-item">Linux Administration</li>
+                        <li class="skill-item">VirtualBox & Virtualization</li>
+                        <li class="skill-item">Git/GitHub Workflows</li>
+                        <li class="skill-item">Python Scripting</li>
+                        <li class="skill-item">SQL/SQLite Databases</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Development</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">API Integration</li>
+                        <li class="skill-item">JSON Configuration</li>
+                        <li class="skill-item">PowerShell Scripting</li>
+                        <li class="skill-item">npm/Node.js Ecosystem</li>
+                        <li class="skill-item">C# (Game Modding)</li>
+                        <li class="skill-item">Discord Bot Development</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Database & Systems</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">SGBD Theory & Practice</li>
+                        <li class="skill-item">Transaction Management</li>
+                        <li class="skill-item">Concurrency Control</li>
+                        <li class="skill-item">Data Modeling</li>
+                        <li class="skill-item">Schema Design</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Security (CENTINEL)</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Detección de intrusiones (IDS/IPS)</li>
+                        <li class="skill-item">MITRE ATT&amp;CK Mapping</li>
+                        <li class="skill-item">Detección de C2 / Beaconing</li>
+                        <li class="skill-item">Correlación de eventos</li>
+                        <li class="skill-item">Logging con integridad (HMAC)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Problem-Solving</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Systematic Troubleshooting</li>
+                        <li class="skill-item">Technical Documentation Reading</li>
+                        <li class="skill-item">Dependency Conflict Resolution</li>
+                        <li class="skill-item">System Integration</li>
+                        <li class="skill-item">Resource Constraint Evaluation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Soft Skills</h3>
+                    <ul class="skill-list">
+                        <li class="skill-item">Autodidacta & Fast Learner</li>
+                        <li class="skill-item">Critical Thinking</li>
+                        <li class="skill-item">Technical Communication</li>
+                        <li class="skill-item">Information Management</li>
+                        <li class="skill-item">Productive AI Tool Usage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-number="03.">Sobre Mí</h2>
+                <p>De agricultura a IT: un recorrido de adaptabilidad y aprendizaje</p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Transición Profesional a IT</h3>
+                    <p>
+                        Estudiante de Técnico en Informática en Universidad Mayor (Chile) con experiencia previa en agricultura, logística y automatización industrial. Esta trayectoria me da una perspectiva práctica: entiendo los sistemas complejos desde varios ángulos.
+                    </p>
+                    <p>
+                        Mi enfoque no es "saber todas las herramientas", sino <strong>resolver problemas reales</strong>. Cuando OpenClaw falló por políticas de PowerShell, investigué la documentación hasta encontrar la solución. Cuando mi hardware limitaba el uso de modelos locales, evalué alternativas cloud y las implementé.
+                    </p>
+                    <p>
+                        Creo en el <strong>pensamiento crítico</strong> y la verificación de información. En un campo lleno de buzzwords, busco entender cómo funcionan realmente las cosas antes de confiar en ellas.
+                    </p>
+                </div>
+
+                <div class="journey-timeline">
+                    <div class="timeline-item">
+                        <h4>Actualidad → IT Systems & Security</h4>
+                        <p>Técnico en Informática en formación. Enfoque en redes, ciberseguridad y desarrollo de sistemas.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Background → Automatización Industrial</h4>
+                        <p>Programación de PLC, AutoCAD y procesos logísticos de bodega.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Origen → Agricultura</h4>
+                        <p>Operaciones agrícolas: resolución de problemas prácticos en sistemas interdependientes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-number="04.">Contacto</h2>
+                <p>Disponible para oportunidades IT remotas</p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="https://github.com/WalterBlack-glitch" target="_blank" rel="noopener" class="contact-card">
+                    <div class="contact-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <p>github.com/WalterBlack-glitch</p>
+                </a>
+
+                <div class="contact-card" style="pointer-events: none;">
+                    <div class="contact-icon">📍</div>
+                    <h3>Ubicación</h3>
+                    <p>Santiago, Chile</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>2026 Cristóbal Galdames - Técnico en Informática | Built with curiosity & persistence</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        document.querySelectorAll('.project-card, .skill-category, .contact-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
